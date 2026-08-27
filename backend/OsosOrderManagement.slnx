@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="OsosOrderManagement.Api/OsosOrderManagement.Api.csproj" />
+  <Project Path="OsosOrderManagement.Application/OsosOrderManagement.Application.csproj" />
+  <Project Path="OsosOrderManagement.Domain/OsosOrderManagement.Domain.csproj" />
+  <Project Path="OsosOrderManagement.Infrastructure/OsosOrderManagement.Infrastructure.csproj" />
+</Solution>
