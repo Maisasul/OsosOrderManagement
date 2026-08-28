@@ -72,45 +72,37 @@ namespace OsosOrderManagement.Application.Features.Orders.Commands.UpdateOrderSt
                 throw new InvalidOperationException($"Cannot change order status from {order.Status} to {request.Status}");
             }
 
-            if(request.Status == OrderStatus.Confirmed)
-            {
-                foreach(var lineItem in order.LineItems)
-                {
-                    if(lineItem.Product.AvailableStock <  lineItem.Quantity)
-                    {
-                        throw new InvalidOperationException($"Insufficient stock for product: {lineItem.Product.Name}");
-                    }
-                }
-            }
-
-            if(request.Status == OrderStatus.Confirmed)
-            {
-                foreach(var lineItem in order.LineItems)
-                {
-                    if(lineItem.Product.AvailableStock < lineItem.Quantity)
-                    {
-                        throw new InvalidOperationException($"Insufficient stock for product: {lineItem.Product.Name}");
-                    }
-                }
-            }
-
             await using var transaction = await _dbContext.Database.BeginTransactionAsync(cancellationToken);
             try
             {
-                if(request.Status == OrderStatus.Confirmed)
+                // Order was already reserving stock when it was created
+                // So Confirmed does not change the stock again
+
+                // If the order is cancelled, release its reserved stock
+
+                if (request.Status == OrderStatus.Cancelled)
                 {
-                    foreach(var lineItem in order.LineItems)
+                    foreach (var lineItem in order.LineItems)
                     {
-                        lineItem.Product.AvailableStock -= lineItem.Quantity;
-                        lineItem.Product.ReservedStock += lineItem.Quantity;
+                        if (lineItem.Product.ReservedStock < lineItem.Quantity)
+                        {
+                            throw new InvalidOperationException($"Invalid reserved stock for product: {lineItem.Product.Name}");
+                        }
+
+                        lineItem.Product.AvailableStock += lineItem.Quantity;
+                        lineItem.Product.ReservedStock -= lineItem.Quantity;
                     }
                 }
 
-                if(request.Status == OrderStatus.Cancelled && order.Status == OrderStatus.Confirmed)
+                if(request.Status == OrderStatus.Shipped)
                 {
                     foreach(var lineItem in order.LineItems)
                     {
-                        lineItem.Product.AvailableStock += lineItem.Quantity;
+                        if (lineItem.Product.ReservedStock < lineItem.Quantity)
+                        {
+                            throw new InvalidOperationException($"Invalid reserved stock for product: {lineItem.Product.Name}");
+                        }
+
                         lineItem.Product.ReservedStock -= lineItem.Quantity;
                     }
                 }
