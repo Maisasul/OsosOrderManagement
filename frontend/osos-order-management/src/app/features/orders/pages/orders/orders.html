@@ -1,0 +1,36 @@
+<div>
+  <h1>My Orders</h1>
+
+  <input
+   type="text"
+   placeholder="Search by order number or product..."
+   [ngModel]="searchTerm$ | async"
+   (ngModelChange)="onSearch($event)"
+ />
+
+  <button type="button" (click)="createOrder()">
+    Create Order
+  </button>
+
+  @if (isLoading$ | async) {
+    <p>Loading orders...</p>
+  }
+
+  @if (error$ | async; as error) {
+    <p>{{ error }}</p>
+  }
+
+  @if (orders$ | async; as orders) {
+    @if (orders.length === 0) {
+      <p>No orders found.</p>
+    } @else {
+      @for (order of orders; track order.id) {
+        <div>
+          <h3>{{ order.orderNumber }}</h3>
+          <p>Status: {{ order.status }}</p>
+          <p>Total: {{ order.grandTotal | number:'1.2-2' }}</p>
+        </div>
+      }
+    }
+  }
+</div>

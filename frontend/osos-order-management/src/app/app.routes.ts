@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { Login } from './features/auth/pages/login/login';
 import { Register } from './features/auth/pages/register/register';
-import { OrdersPage } from './features/auth/pages/orders-page/orders-page';
+import { ordersResolver } from './features/orders/resolvers/orders.resolver';
 
 export const routes: Routes = [
  {
@@ -19,12 +19,23 @@ export const routes: Routes = [
    component: Register,
  },
  {
-  path: 'orders',
-  component: OrdersPage,
-  canActivate: [authGuard]
- },
- {
-  path: '**',
-  redirectTo: 'login',
- }
+    path: 'orders',
+    canActivate: [authGuard],
+    resolve: {orders: ordersResolver,},
+    loadComponent: () =>
+      import('./features/orders/pages/orders/orders')
+        .then(m => m.Orders),
+  },
+  {
+    path: 'orders/create',
+    loadComponent: () =>
+      import('./features/orders/pages/create-order/create-order')
+        .then(m => m.CreateOrder),
+      canActivate: [authGuard],
+  },
+  {
+    path: '**',
+    redirectTo: 'login',
+  },
+ 
 ];
