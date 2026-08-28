@@ -41,6 +41,19 @@ namespace OsosOrderManagement.Api.Common.ExceptionHandling
                 );
                 return true;
             }
+
+            if(exception is InvalidOperationException)
+            {
+                httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+                await httpContext.Response.WriteAsJsonAsync(
+                    new
+                    {
+                        message = exception.Message
+                    },
+                    cancellationToken
+                );
+                return true;
+            }
             return false;
         }
 

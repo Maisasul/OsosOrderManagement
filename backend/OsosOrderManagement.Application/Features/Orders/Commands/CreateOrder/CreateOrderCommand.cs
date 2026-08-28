@@ -86,6 +86,11 @@ namespace OsosOrderManagement.Application.Features.Orders.Commands.CreateOrder
             {
                 var product = products.First(p => p.Id == item.ProductId);
 
+                if(product.AvailableStock < item.Quantity)
+                {
+                    throw new InvalidOperationException($"Insufficient stock for product: {product.Name}");
+                }
+
                 var unitPrice = product.UnitPrice;
 
                 var lineSubTotal = unitPrice * item.Quantity;
@@ -106,6 +111,9 @@ namespace OsosOrderManagement.Application.Features.Orders.Commands.CreateOrder
                 };
 
                 order.LineItems.Add(lineItem);
+
+                product.AvailableStock -= item.Quantity;
+                product.ReservedStock += item.Quantity;
             }
 
             order.SubTotal = order.LineItems.Sum(x => x.UnitPrice * x.Quantity);

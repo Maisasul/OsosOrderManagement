@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="OsosOrderManagement.Api/OsosOrderManagement.Api.csproj" />
   <Project Path="OsosOrderManagement.Application/OsosOrderManagement.Application.csproj" />
   <Project Path="OsosOrderManagement.Domain/OsosOrderManagement.Domain.csproj" />
