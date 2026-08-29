@@ -1,102 +1,67 @@
-<div class="min-h-screen bg-gray-100 flex items-center justify-center px-4">
-
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-
-    <h1 class="text-3xl font-bold text-gray-900 mb-2">
-      Welcome Back
-    </h1>
-
-    <p class="text-gray-500 mb-6">
-      Login to your account
-    </p>
-
-    @if (errorMessage) {
-      <div class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700">
-        {{ errorMessage }}
+<div class="min-h-screen bg-stone-50 flex items-center justify-center px-4 py-8">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-xl font-bold text-emerald-400 shadow-sm">
+        O
       </div>
-    }
-
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-
-      <!-- Email -->
-      <div class="mb-4">
-
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Email
-        </label>
-
-        <input
-          type="email"
-          formControlName="email"
-          placeholder="maisa@example.com"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3
-                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        @if (
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Osos Order Management</h1>
+      <p class="mt-2 text-sm text-slate-500">Manage your orders with ease</p>
+    </div>
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-7">
+        <h2 class="text-2xl font-bold text-slate-900">Welcome back</h2>
+        <p class="mt-2 text-sm text-slate-500">Sign in to continue to your orders</p>
+      </div>
+      @if (errorMessage()) {
+      <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage() }}
+      </div>
+      }
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-5">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+          <input type="email" formControlName="email" placeholder="name@example.com"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          @if(
           loginForm.controls.email.touched &&
           loginForm.controls.email.hasError('required')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Email is required.
-          </p>
-        }
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Email is required</p>
+          }
 
-        @if (
+          @if(
           loginForm.controls.email.touched &&
           loginForm.controls.email.hasError('email')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Please enter a valid email.
-          </p>
-        }
-
-      </div>
-
-      <!-- Password -->
-      <div class="mb-6">
-
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Password
-        </label>
-
-        <input
-          type="password"
-          formControlName="password"
-          placeholder="••••••••"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3
-                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        @if (
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Please enter a valid email</p>
+          }
+        </div>
+        <div class="mb-6">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+          <input type="password" formControlName="password" placeholder="••••••••"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          @if(
           loginForm.controls.password.touched &&
           loginForm.controls.password.hasError('required')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Password is required.
-          </p>
-        }
-
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="isLoading"
-        class="w-full rounded-lg bg-blue-600 px-4 py-3
-               font-medium text-white
-               hover:bg-blue-700
-               disabled:cursor-not-allowed
-               disabled:opacity-50"
-      >
-        {{ isLoading ? 'Logging in...' : 'Login' }}
-      </button>
-      <a routerLink="/register"
-        class="mt-4 block text-center text-sm text-blue-600 hover:underline"
-      >
-          Don't have an account? Register
-      </a>
-    </form>
-
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Password is required</p>
+          }
+        </div>
+        <button type="submit" [disabled]="isLoading()"
+          class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+          {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+        </button>
+        <p class="mt-6 text-center text-sm text-slate-500">
+          Don't have an account?
+          <a routerLink="/register" class="font-semibold text-emerald-600 transition hover:text-emerald-700">
+            Create one
+          </a>
+        </p>
+      </form>
+    </div>
+    <p class="mt-6 text-center text-xs text-slate-400">
+      © 2026 Osos Order Management
+    </p>
   </div>
-
 </div>

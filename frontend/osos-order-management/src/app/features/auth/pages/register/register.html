@@ -1,133 +1,83 @@
-<div class="min-h-screen bg-gray-100 flex items-center justify-center px-4">
-
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-
-    <h1 class="text-3xl font-bold text-gray-900 mb-2">
-      Create Account
-    </h1>
-
-    <p class="text-gray-500 mb-6">
-      Register to start managing your orders
-    </p>
-
-    @if (errorMessage) {
-      <div class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700">
+<div class="min-h-screen bg-stone-50 flex items-center justify-center px-4 py-8">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-xl font-bold text-emerald-400 shadow-sm">
+        O
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Osos Order Management</h1>
+      <p class="mt-2 text-sm text-slate-500">Simple order management, built for you</p>
+    </div>
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mb-7">
+        <h2 class="text-2xl font-bold text-slate-900">Create your account</h2>
+        <p class="mt-2 text-sm text-slate-500">Get started with your order management workspace</p>
+      </div>
+      @if(errorMessage){
+      <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
         {{ errorMessage }}
       </div>
-    }
-
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-
-      <!-- Full Name -->
-      <div class="mb-4">
-
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Full Name
-        </label>
-
-        <input
-          type="text"
-          formControlName="fullName"
-          placeholder="Maisa Alhashmi"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3
-                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        @if (
+      }
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="mb-5">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Full Name</label>
+          <input type="text" formControlName="fullName" placeholder="Maisa Alhashmi"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          @if(
           registerForm.controls.fullName.touched &&
           registerForm.controls.fullName.hasError('required')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Full name is required.
-          </p>
-        }
-
-      </div>
-
-      <!-- Email -->
-      <div class="mb-4">
-
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Email
-        </label>
-
-        <input
-          type="email"
-          formControlName="email"
-          placeholder="maisa@example.com"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3
-                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        @if (
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Full name is required</p>
+          }
+        </div>
+        <div class="mb-5">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+          <input type="email" formControlName="email" placeholder="maisa@example.com"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          @if(
           registerForm.controls.email.touched &&
           registerForm.controls.email.hasError('required')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Email is required.
-          </p>
-        }
-
-        @if (
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Email is required</p>
+          }
+          @if(
           registerForm.controls.email.touched &&
           registerForm.controls.email.hasError('email')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Please enter a valid email.
-          </p>
-        }
-
-      </div>
-
-      <!-- Password -->
-      <div class="mb-6">
-
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          Password
-        </label>
-
-        <input
-          type="password"
-          formControlName="password"
-          placeholder="Minimum 6 characters"
-          class="w-full rounded-lg border border-gray-300 px-4 py-3
-                 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-
-        @if (
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Please enter a valid email</p>
+          }
+        </div>
+        <div class="mb-6">
+          <label class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+          <input type="password" formControlName="password" placeholder="Minimum 6 characters"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10" />
+          @if(
           registerForm.controls.password.touched &&
           registerForm.controls.password.hasError('required')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Password is required.
-          </p>
-        }
-
-        @if (
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Password is required</p>
+          }
+          @if(
           registerForm.controls.password.touched &&
           registerForm.controls.password.hasError('minlength')
-        ) {
-          <p class="mt-1 text-sm text-red-600">
-            Password must be at least 6 characters.
-          </p>
-        }
-
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="isLoading"
-        class="w-full rounded-lg bg-blue-600 px-4 py-3
-               font-medium text-white
-               hover:bg-blue-700
-               disabled:cursor-not-allowed
-               disabled:opacity-50"
-      >
-        {{ isLoading ? 'Creating account...' : 'Create Account' }}
-      </button>
-
-    </form>
-
+          ){
+          <p class="mt-2 text-xs font-medium text-red-600">Password must be at least 6 characters</p>
+          }
+        </div>
+        <button type="submit" [disabled]="isLoading"
+          class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+          {{ isLoading ? 'Creating account...' : 'Create Account' }}
+        </button>
+        <p class="mt-6 text-center text-sm text-slate-500">
+          Already have an account?
+          <a routerLink="/login" class="font-semibold text-emerald-600 transition hover:text-emerald-700">
+            Sign in
+          </a>
+        </p>
+      </form>
+    </div>
+    <p class="mt-6 text-center text-xs text-slate-400">
+      © 2026 Osos Order Management
+    </p>
   </div>
-
 </div>

@@ -79,6 +79,20 @@ export class AuthService {
       return null;
     }
   }
+
+  getCurrentUser(): AuthResponse | null{
+    const stroedUser = localStorage.getItem('auth');
+    if(!stroedUser)
+    {
+      return null;
+    }
+    try{
+      return JSON.parse(stroedUser) as AuthResponse;
+    }catch {
+      localStorage.removeItem('auth');
+      return null;
+    }
+  }
   
   isAuthenticated(): boolean{
     return !!this.getToken();

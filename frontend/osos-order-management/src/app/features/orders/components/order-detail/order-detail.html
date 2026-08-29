@@ -1,0 +1,168 @@
+<div class="min-h-screen bg-stone-50">
+ <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+  <!-- Back -->
+  <button type="button" (click)="goBack()"
+   class="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-slate-900">
+   ← Back to Orders
+  </button>
+  <!-- loading -->
+  @if(isLoading()){
+  <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+   <div class="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600"></div>
+   <p class="font-medium text-slate-700">Loading order...</p>
+  </div>
+  }
+  <!-- error -->
+  @if(errorMessage){
+  <div class="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
+   <p class="font-semibold">Something went wrong</p>
+   <p class="mt-1 text-sm">{{ errorMessage }}</p>
+  </div>
+  }
+  <!-- success -->
+  @if(successMessage){
+  <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-700">
+   <p class="font-semibold">Success</p>
+   <p class="mt-1 text-sm">{{ successMessage }}</p>
+  </div>
+  }
+  @if(order(); as currentOrder){
+  <!-- invoice -->
+  <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+   <!-- invoice header -->
+   <div class="border-b border-slate-100 px-6 py-8 sm:px-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+     <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-600">Order Invoice</p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{{ currentOrder.orderNumber }}</h1>
+      <p class="mt-2 text-sm text-slate-500">Created {{ currentOrder.createdAt | date:'medium' }}</p>
+     </div>
+     <!-- status -->
+     <div>
+      @if(currentOrder.status === 'Pending'){
+      <span class="inline-flex rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-700">Pending</span>
+      }
+      @if(currentOrder.status === 'Confirmed'){
+      <span class="inline-flex rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">Confirmed</span>
+      }
+      @if(currentOrder.status === 'Shipped'){
+      <span
+       class="inline-flex rounded-full bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-700">Shipped</span>
+      }
+      @if(currentOrder.status === 'Delivered'){
+      <span
+       class="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">Delivered</span>
+      }
+      @if(currentOrder.status === 'Cancelled'){
+      <span class="inline-flex rounded-full bg-red-100 px-4 py-2 text-sm font-semibold text-red-700">Cancelled</span>
+      }
+     </div>
+    </div>
+   </div>
+   <!-- items -->
+   <div class="px-6 py-8 sm:px-8">
+    <div class="mb-5">
+     <h2 class="text-lg font-bold text-slate-900">Order Items</h2>
+     <p class="mt-1 text-sm text-slate-500">Products included in this order</p>
+    </div>
+    <!-- table header -->
+    <div
+     class="hidden border-b border-slate-100 pb-3 text-xs font-semibold uppercase tracking-wider text-slate-400 sm:grid sm:grid-cols-5 sm:gap-4">
+     <span class="sm:col-span-2">Product</span>
+     <span>Quantity</span>
+     <span>Unit Price</span>
+     <span class="text-right">Total</span>
+    </div>
+    @for(item of currentOrder.items ?? []; track item.productId){
+    <div class="grid grid-cols-1 gap-3 border-b border-slate-100 py-5 sm:grid-cols-5 sm:items-center sm:gap-4">
+     <!-- product -->
+     <div class="sm:col-span-2">
+      <p class="font-semibold text-slate-900">{{ item.productName }}</p>
+      <p class="mt-1 text-xs text-slate-400">Product #{{ item.productId }}</p>
+     </div>
+     <!-- quantity -->
+     <div>
+      <p class="text-xs text-slate-400 sm:hidden">Quantity</p>
+      <p class="font-medium text-slate-700">{{ item.quantity }}</p>
+     </div>
+     <!-- unit price -->
+     <div>
+      <p class="text-xs text-slate-400 sm:hidden">Unit Price</p>
+      <p class="font-medium text-slate-700">{{ item.unitPrice | number:'1.2-2' }} OMR</p>
+     </div>
+     <!-- total -->
+     <div class="sm:text-right">
+      <p class="text-xs text-slate-400 sm:hidden">Line Total</p>
+      <p class="font-bold text-slate-900">{{ item.lineTotal | number:'1.2-2' }} OMR</p>
+      @if(item.lineDiscount > 0){
+      <p class="mt-1 text-xs text-emerald-600">
+       -{{ item.lineDiscount | number:'1.2-2' }} discount
+      </p>
+      }
+     </div>
+    </div>
+    }
+   </div>
+   <!-- summary -->
+   <div class="border-t border-slate-100 bg-slate-50/70 px-6 py-8 sm:px-8">
+    <div class="ml-auto max-w-md space-y-4">
+     <div class="flex justify-between text-sm">
+      <span class="text-slate-500">Subtotal </span>
+      <span class="font-semibold text-slate-800">{{ currentOrder.subTotal | number:'1.2-2' }} OMR</span>
+     </div>
+     <div class="flex justify-between text-sm">
+      <span class="text-slate-500">Discount</span>
+      <span class="font-semibold text-emerald-600">- {{ currentOrder.discountTotal | number:'1.2-2' }} OMR</span>
+     </div>
+     <div class="border-t border-slate-200 pt-4">
+      <div class="flex items-end justify-between">
+       <span class="text-base font-semibold text-slate-700">Total</span>
+       <span class="text-2xl font-bold text-slate-900">
+        {{ currentOrder.grandTotal | number:'1.2-2' }}
+        <span class="text-sm font-semibold text-slate-500">OMR</span>
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- status actions -->
+   @if(currentOrder.status === 'Pending' || currentOrder.status === 'Confirmed' || currentOrder.status === 'Shipped'){
+   <div class="border-t border-slate-100 px-6 py-8 sm:px-8">
+    <div class="mb-4">
+     <h2 class="text-lg font-bold text-slate-900">Update Order Status</h2>
+     <p class="mt-1 text-sm text-slate-500">Move this order to the next stage</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+     @if(currentOrder.status === 'Pending'){
+     <button type="button" (click)="updateStatus('Confirmed')" [disabled]="isUpdatingStatus"
+      class="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+      Confirm Order
+     </button>
+     <button type="button" (click)="updateStatus('Cancelled')" [disabled]="isUpdatingStatus"
+      class="rounded-xl border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">
+      Cancel Order
+     </button>
+     }
+     @if(currentOrder.status === 'Confirmed'){
+     <button type="button" (click)="updateStatus('Shipped')" [disabled]="isUpdatingStatus"
+      class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50">
+      Mark as Shipped
+     </button>
+     <button type="button" (click)="updateStatus('Cancelled')" [disabled]="isUpdatingStatus"
+      class="rounded-xl border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">
+      Cancel Order
+     </button>
+     }
+     @if(currentOrder.status === 'Shipped'){
+     <button type="button" (click)="updateStatus('Delivered')" [disabled]="isUpdatingStatus"
+      class="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+      Mark as Delivered
+     </button>
+     }
+    </div>
+   </div>
+   }
+  </div>
+  }
+ </div>
+</div>

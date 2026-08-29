@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { FormBuilder, Validators, ReactiveFormsModule} from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../../core/services/auth.service';
 import { AuthStateService } from '../../../../core/services/auth-state.service';
 import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -20,29 +21,36 @@ export class Login {
     password: ['', [Validators.required]],
   });
 
-  isLoading =false;
-  errorMessage = '';
+  isLoading = signal(false);
+  errorMessage = signal('');
 
-  onSubmit(): void{
-    if(this.loginForm.invalid){
+  onSubmit(): void {
+    if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
-    this.isLoading = true;
-    this.errorMessage = '';
+    this.isLoading.set(true);
+    this.errorMessage.set('');
 
-    this.authService.login(this.loginForm.getRawValue()).subscribe({
-      next: (response) => {
-        this.authState.setUser(response);
-        this.isLoading = false;
-        this.router.navigate(['/orders']);
-      },
+    this.authService
+      .login(this.loginForm.getRawValue())
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        })
+      )
+      .subscribe({
+        next: (response) => {
+          this.authState.setUser(response);
+          this.router.navigate(['/orders']);
+        },
 
-      error: (error) => {
-        this.isLoading = false;
-        this.errorMessage = error.error?.message ?? 'Invalid emailor password';
-      }
-    });
+        error: (error) => {
+          this.errorMessage.set(
+            error.error?.message ?? 'Invalid email or password'
+          );
+        },
+      });
   }
 }
